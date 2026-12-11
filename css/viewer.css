@@ -1,0 +1,241 @@
+/* ==========================================================================
+   3D Viewer Container & Touch/Mobile Controls Styling
+   ========================================================================== */
+
+.viewer-wrapper {
+  position: relative;
+  background: #14181f;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Native Fullscreen & iOS Safari Fallback Fullscreen */
+.viewer-wrapper:fullscreen,
+.viewer-wrapper.is-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.viewer-wrapper:fullscreen .viewer-canvas-container,
+.viewer-wrapper.is-pseudo-fullscreen .viewer-canvas-container {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+/* Top Viewer Bar */
+.viewer-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
+}
+
+.viewer-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.viewer-status span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.status-dot.ready {
+  background: #10b981;
+}
+
+.status-dot.error {
+  background: #ef4444;
+}
+
+.viewer-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Touch-friendly 40px+ buttons */
+.viewer-btn {
+  min-height: 40px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viewer-btn:hover,
+.viewer-btn:active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* WebGL Canvas Mount — touch-action: none prevents browser scroll hijack */
+.viewer-canvas-container {
+  width: 100%;
+  height: 540px;
+  min-height: 320px;
+  position: relative;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.viewer-canvas-container:active {
+  cursor: grabbing;
+}
+
+.viewer-canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Loading & Error Overlays */
+.viewer-overlay {
+  position: absolute;
+  inset: 54px 0 38px 0;
+  background: rgba(20, 24, 31, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  z-index: 5;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.viewer-overlay.hidden {
+  display: none;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-box {
+  max-width: 460px;
+  background: var(--bg-card);
+  border: 1px solid #ef4444;
+  border-radius: var(--radius);
+  padding: 1.35rem;
+}
+
+.error-box h3 {
+  color: #f87171;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.error-box p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.error-box code {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* Bottom Controls Legend (Adapts automatically to touch vs pointer devices) */
+.viewer-controls-hint {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.viewer-controls-hint strong {
+  color: var(--accent);
+}
+
+.hint-mobile {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hint-desktop {
+    display: none;
+  }
+  .hint-mobile {
+    display: inline;
+  }
+}
+
+@media (max-width: 680px) {
+  .viewer-canvas-container {
+    height: 60vh;
+    min-height: 340px;
+    max-height: 460px;
+  }
+
+  .viewer-toolbar {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .viewer-status {
+    width: 100%;
+  }
+
+  .viewer-buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
